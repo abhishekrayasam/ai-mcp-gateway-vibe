@@ -1,0 +1,50 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8080 },
+  "database_path": "gateway.db",
+  "api_keys": [
+    { "name": "local-dev", "key": "env:GATEWAY_API_KEY", "models": ["*"], "tools": ["*"] }
+  ],
+  "llm": {
+    "models": {
+      "gpt-4o-mini": {
+        "provider": "openai_compat",
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "env:OPENAI_API_KEY",
+        "upstream_model": "gpt-4o-mini",
+        "description": "Fast, cheap general-purpose cloud model"
+      },
+      "ollama-llama3": {
+        "provider": "openai_compat",
+        "base_url": "http://localhost:11434/v1",
+        "upstream_model": "llama3.1",
+        "description": "Local Ollama server, good for long-form writing"
+      }
+    },
+    "routing": {
+      "default_model": "gpt-4o-mini",
+      "use_local_gguf_for_routing": true
+    }
+  },
+  "local_gguf": {
+    "enabled": false,
+    "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "description": "Small on-device model for quick tasks",
+    "n_ctx": 4096,
+    "n_gpu_layers": 0,
+    "n_threads": 4,
+    "temperature": 0.0
+  },
+  "mcp_upstreams": {
+    "demo": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["examples/demo_mcp_server.py"]
+    },
+    "remote-example": {
+      "transport": "http",
+      "enabled": false,
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": { "Authorization": "env:REMOTE_MCP_TOKEN" }
+    }
+  }
+}
