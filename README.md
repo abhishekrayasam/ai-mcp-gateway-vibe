@@ -29,7 +29,7 @@ Core dependencies are listed in `requirements.txt`:
 - `mcp`: MCP server and client SDK
 
 Optional dependency for local GGUF models is listed in `requirements-local.txt`: `llama-cpp-python`.
-
+note: Add a models folder and put model GGUF files in the folder if you want to use local inference.
 ---
 
 ## Project layout
